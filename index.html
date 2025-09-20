@@ -1,133 +1,728 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="uz">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>#000000</title>
-    <link type="image/x-icon" rel="shortcut icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAHklEQVQ4T2NkYGD4z0ABYBw1gGE0DBhGw4BhWIQBAE5OEAELnjVHAAAAAElFTkSuQmCC">
+    <title>Metrologiya Asboblari</title>
     <style>
         :root {
-            --color: #000000;
-            --color-transparent: #00000022;
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --danger: #e74c3c;
+            --warning: #f39c12;
         }
-
-        ::selection {
-            background: var(--color-transparent);
-        }
-
-        html,
-        body {
-            background: var(--color);
-            height: 100%;
+        
+        * {
             margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-
+        
         body {
+            background-color: #f5f7fa;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 100%;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .tab-navigation {
+            display: flex;
+            justify-content: space-around;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .tab-button {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            background: none;
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .tab-button.active {
+            color: var(--primary);
+        }
+        
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.5s;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+            text-align: center;
+        }
+        
+        /* Kompas uslubi */
+        .compass-container {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin: 0 auto;
+        }
+        
+        .compass-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-color: #f8f9fa;
+            border: 2px solid #ddd;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .compass-arrow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform-origin: center;
+            width: 80%;
+            height: 4px;
+            background-color: var(--danger);
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease;
+        }
+        
+        .compass-arrow::after {
+            content: 'N';
+            position: absolute;
+            right: -20px;
+            top: -15px;
+            color: var(--danger);
+            font-weight: bold;
+        }
+        
+        .compass-directions {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            font-weight: bold;
+            color: var(--dark);
+        }
+        
+        .direction {
+            position: absolute;
+            font-size: 1.2rem;
+        }
+        
+        .n { top: 5px; left: 50%; transform: translateX(-50%); }
+        .e { top: 50%; right: 5px; transform: translateY(-50%); }
+        .s { bottom: 5px; left: 50%; transform: translateX(-50%); }
+        .w { top: 50%; left: 5px; transform: translateY(-50%); }
+        
+        .degree-reading {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        /* Level uslubi */
+        .level-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            margin: 0 auto;
+        }
+        
+        .bubble-level {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            border-radius: 50%;
+            background-color: #f8f9fa;
+            border: 2px solid #ddd;
+            overflow: hidden;
+        }
+        
+        .bubble {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.1s;
+        }
+        
+        .crosshair {
+            position: absolute;
+            background-color: #ddd;
+        }
+        
+        .crosshair-h {
+            width: 100%;
+            height: 1px;
+            top: 50%;
+            left: 0;
+        }
+        
+        .crosshair-v {
+            width: 1px;
+            height: 100%;
+            top: 0;
+            left: 50%;
+        }
+        
+        .level-readings {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+        
+        .reading {
+            text-align: center;
+        }
+        
+        .reading-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .reading-label {
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        /* O'lchagich uslubi */
+        .ruler-container {
+            position: relative;
+            width: 100%;
+            height: 120px;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .ruler {
+            position: absolute;
+            height: 100%;
+            width: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 9px,
+                #333 9px,
+                #333 10px
+            );
+        }
+        
+        .ruler-start {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 1px;
+            background-color: var(--primary);
+        }
+        
+        .ruler-end {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            width: 1px;
+            background-color: var(--danger);
+        }
+        
+        .measurement-controls {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-reset {
+            background-color: var(--danger);
+        }
+        
+        .measurement-result {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        /* Qurilma ma'lumotlari uslubi */
+        .device-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        
+        .info-item {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .info-label {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .sensor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .sensor-item {
+            background-color: #e8f4fc;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .sensor-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .battery-status {
             display: flex;
             align-items: center;
-            justify-content: center;
-            cursor: pointer;
+            margin-top: 10px;
         }
-
-        #color {
-            background: white;
-            color: var(--color);
-            font-size: 2.5rem;
-            font-weight: 300;
-            padding: 2.25rem 3rem;
-            font-family: -apple-system, BlinkMacSystemFont, avenir next, avenir, helvetica neue, helvetica, ubuntu, roboto, noto, segoe ui, arial, sans-serif;
-            cursor: text;
+        
+        .battery-level {
+            height: 20px;
+            background: linear-gradient(90deg, var(--danger), var(--warning), var(--secondary));
+            border-radius: 10px;
+            margin-right: 10px;
+        }
+        
+        .battery-percent {
+            font-weight: bold;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        /* Mobil moslashuvchanlik */
+        @media (max-width: 768px) {
+            .compass-container {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .device-info-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
-
 <body>
-    <p id="color">#000000</p>
+    <header>
+        <div class="container">
+            <h1>Metrologiya Asboblari</h1>
+            <p>Barcha o'lchov vositalari bir ilovada</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="tab-navigation">
+            <button class="tab-button active" data-tab="compass">Kompas</button>
+            <button class="tab-button" data-tab="level">Level</button>
+            <button class="tab-button" data-tab="ruler">O'lchagich</button>
+            <button class="tab-button" data-tab="device">Qurilma Ma'lumoti</button>
+        </div>
+        
+        <div class="tab-content active" id="compass">
+            <div class="card">
+                <h2 class="card-title">Kompas</h2>
+                <div class="compass-container">
+                    <div class="compass-face">
+                        <div class="compass-directions">
+                            <div class="direction n">N</div>
+                            <div class="direction e">E</div>
+                            <div class="direction s">S</div>
+                            <div class="direction w">W</div>
+                        </div>
+                        <div class="compass-arrow"></div>
+                    </div>
+                </div>
+                <div class="degree-reading">
+                    Yo'nalish: <span id="degrees">0°</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="level">
+            <div class="card">
+                <h2 class="card-title">Level Asbobi</h2>
+                <div class="level-container">
+                    <div class="bubble-level">
+                        <div class="crosshair crosshair-h"></div>
+                        <div class="crosshair crosshair-v"></div>
+                        <div class="bubble" id="bubble"></div>
+                    </div>
+                </div>
+                <div class="level-readings">
+                    <div class="reading">
+                        <div class="reading-value" id="x-angle">0°</div>
+                        <div class="reading-label">X o'qi</div>
+                    </div>
+                    <div class="reading">
+                        <div class="reading-value" id="y-angle">0°</div>
+                        <div class="reading-label">Y o'qi</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="ruler">
+            <div class="card">
+                <h2 class="card-title">Santimetr O'lchagich</h2>
+                <div class="ruler-container">
+                    <div class="ruler"></div>
+                    <div class="ruler-start" id="ruler-start"></div>
+                    <div class="ruler-end" id="ruler-end" style="left: 50%"></div>
+                </div>
+                <div class="measurement-controls">
+                    <button class="btn" id="start-btn">Boshlash</button>
+                    <button class="btn btn-reset" id="reset-btn">Qayta</button>
+                </div>
+                <div class="measurement-result">
+                    Natija: <span id="measurement">0.0 cm</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="device">
+            <div class="card">
+                <h2 class="card-title">Qurilma Ma'lumotlari</h2>
+                <div class="device-info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Qurilma Modeli</div>
+                        <div class="info-value" id="device-model">Yuklanmoqda...</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Operatsion Tizim</div>
+                        <div class="info-value" id="os">Yuklanmoqda...</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Ekran O'lchami</div>
+                        <div class="info-value" id="screen-size">Yuklanmoqda...</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Protsessor</div>
+                        <div class="info-value" id="processor">Yuklanmoqda...</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Xotira</div>
+                        <div class="info-value" id="memory">Yuklanmoqda...</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Batareya Holati</div>
+                        <div class="info-value">
+                            <div class="battery-status">
+                                <div class="battery-level" id="battery-level" style="width: 50%"></div>
+                                <div class="battery-percent" id="battery-percent">50%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 20px;">Sensorlar</h3>
+                <div class="sensor-grid" id="sensor-grid">
+                    <div class="sensor-item">
+                        <div class="sensor-name">Akselerometr</div>
+                        <div class="sensor-value" id="accelerometer">Mavjud</div>
+                    </div>
+                    <div class="sensor-item">
+                        <div class="sensor-name">Gyroskop</div>
+                        <div class="sensor-value" id="gyroscope">Mavjud</div>
+                    </div>
+                    <div class="sensor-item">
+                        <div class="sensor-name">Yorug'lik</div>
+                        <div class="sensor-value" id="light">Mavjud</div>
+                    </div>
+                    <div class="sensor-item">
+                        <div class="sensor-name">Magnetometr</div>
+                        <div class="sensor-value" id="magnetometer">Mavjud</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Metrologiya Asboblari Ilovasi &copy; 2023</p>
+    </footer>
+
     <script>
-        function randomInt(min, max) {
-            return Math.floor(Math.random() * (max - min + 1) + min);
-        }
-
-        function hslToHex(h, s, l) {
-            h /= 360;
-            s /= 100;
-            l /= 100;
-            var r = void 0,
-                g = void 0,
-                b = void 0;
-            if (s === 0) {
-                r = g = b = l; // achromatic
-            } else {
-                var hue2rgb = function hue2rgb(p, q, t) {
-                    if (t < 0) t += 1;
-                    if (t > 1) t -= 1;
-                    if (t < 1 / 6) return p + (q - p) * 6 * t;
-                    if (t < 1 / 2) return q;
-                    if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
-                    return p;
-                };
-                var q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-                var p = 2 * l - q;
-                r = hue2rgb(p, q, h + 1 / 3);
-                g = hue2rgb(p, q, h);
-                b = hue2rgb(p, q, h - 1 / 3);
-            }
-            var toHex = function toHex(x) {
-                var hex = Math.round(x * 255).toString(16);
-                return hex.length === 1 ? '0' + hex : hex;
-            };
-            return '#' + toHex(r) + toHex(g) + toHex(b);
-        }
-
-        window.onload = function () {
-            let stopProp = function (ev) {
-                ev.stopPropagation();
-            }
-
-            var colorElement = document.getElementById("color");
-            colorElement.addEventListener("click", stopProp, false);
-            colorElement.addEventListener("mousedown", stopProp, false);
-
-            var setFavicon = function (hex) {
-                var canvas = document.createElement('canvas');
-                canvas.width = 16;
-                canvas.height = 16;
-                var ctx = canvas.getContext('2d');
-                ctx.fillStyle = hex;
-                ctx.fillRect(0, 0, 16, 16);
-                document.getElementsByTagName('link')[0].href = canvas.toDataURL("image/x-icon");
-            }
-
-            var setRandomColor = function setRandomColor() {
-                var h = void 0,
-                    s = void 0,
-                    l = void 0;
-
-                h = randomInt(0, 359);
-                s = randomInt(55, 75);
-                l = randomInt(40, 60);
-
-                document.documentElement.style.setProperty('--color', 'hsl(' + h + ', ' + s + '%, ' + l + '%)');
-                var hex = hslToHex(h, s, l);
-                document.title = hex;
-                colorElement.innerHTML = hex;
-                document.documentElement.style.setProperty('--color-transparent', hex + '22');
-
-                setFavicon(hex);
-            };
-            setRandomColor();
-
-            var body = document.getElementsByTagName("body")[0];
-            body.addEventListener("mousedown", function (ev) {
-                ev.preventDefault();
+        // Tab navigatsiyasi
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tabId = button.getAttribute('data-tab');
+                
+                // Tab tugmalarini yangilash
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                // Kontentni yangilash
+                tabContents.forEach(content => content.classList.remove('active'));
+                document.getElementById(tabId).classList.add('active');
             });
-            body.addEventListener("click", function () {
-                setRandomColor();
-            }, false);
-        };
+        });
+        
+        // Kompas funksiyasi
+        function initCompass() {
+            if (!window.DeviceOrientationEvent) {
+                document.getElementById('degrees').textContent = "Qurilma qutbni topa olmaydi";
+                return;
+            }
+            
+            window.addEventListener('deviceorientation', function(event) {
+                const alpha = event.alpha; // Kompas yo'nalishi
+                const compassArrow = document.querySelector('.compass-arrow');
+                
+                if (alpha !== null) {
+                    compassArrow.style.transform = `translate(-50%, -50%) rotate(${360 - alpha}deg)`;
+                    document.getElementById('degrees').textContent = Math.round(alpha) + '°';
+                }
+            });
+        }
+        
+        // Level funksiyasi
+        function initLevel() {
+            if (!window.DeviceOrientationEvent) {
+                document.getElementById('x-angle').textContent = "Xatolik";
+                document.getElementById('y-angle').textContent = "Xatolik";
+                return;
+            }
+            
+            window.addEventListener('deviceorientation', function(event) {
+                const beta = Math.round(event.beta);  // X o'qi bo'yicha burilish (-180/+180)
+                const gamma = Math.round(event.gamma); // Y o'qi bo'yicha burilish (-90/+90)
+                
+                document.getElementById('x-angle').textContent = beta + '°';
+                document.getElementById('y-angle').textContent = gamma + '°';
+                
+                // Bubble harakatini yangilash
+                const bubble = document.getElementById('bubble');
+                const maxMovement = 70; // Maksimal harakat (px)
+                
+                // Bubble pozitsiyasini hisoblash
+                const xPos = (gamma / 90) * maxMovement;
+                const yPos = (beta / 90) * maxMovement;
+                
+                bubble.style.transform = `translate(calc(-50% + ${xPos}px), calc(-50% + ${yPos}px))`;
+            });
+        }
+        
+        // O'lchagich funksiyasi
+        function initRuler() {
+            const rulerStart = document.getElementById('ruler-start');
+            const rulerEnd = document.getElementById('ruler-end');
+            const measurement = document.getElementById('measurement');
+            const startBtn = document.getElementById('start-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            
+            let isMeasuring = false;
+            let startX = 0;
+            
+            startBtn.addEventListener('click', function() {
+                if (!isMeasuring) {
+                    isMeasuring = true;
+                    startBtn.textContent = "Tugatish";
+                    rulerStart.style.left = '50%';
+                    rulerEnd.style.left = '50%';
+                    measurement.textContent = '0.0 cm';
+                } else {
+                    isMeasuring = false;
+                    startBtn.textContent = "Boshlash";
+                }
+            });
+            
+            resetBtn.addEventListener('click', function() {
+                isMeasuring = false;
+                startBtn.textContent = "Boshlash";
+                rulerStart.style.left = '0';
+                rulerEnd.style.left = '50%';
+                measurement.textContent = '0.0 cm';
+            });
+            
+            // Sensor yordamida o'lchash (taxminiy)
+            window.addEventListener('devicemotion', function(event) {
+                if (isMeasuring) {
+                    // Bu erda aslida sensor ma'lumotlaridan foydalanish kerak
+                    // Ammo hozircha oddiy animatsiya qilamiz
+                    const accelerationX = event.accelerationIncludingGravity.x;
+                    const newPosition = 50 + (accelerationX * 5);
+                    
+                    if (newPosition > 0 && newPosition < 100) {
+                        rulerEnd.style.left = newPosition + '%';
+                        
+                        // O'lchovni hisoblash (taxminiy)
+                        const screenWidth = window.innerWidth;
+                        const pxPerCm = screenWidth / 15; // 15cm ekran deb taxmin qilamiz
+                        const widthInPx = Math.abs(50 - newPosition) / 100 * screenWidth;
+                        const widthInCm = (widthInPx / pxPerCm).toFixed(1);
+                        
+                        measurement.textContent = widthInCm + ' cm';
+                    }
+                }
+            });
+        }
+        
+        // Qurilma ma'lumotlari funksiyasi
+        function initDeviceInfo() {
+            // Qurilma ma'lumotlari
+            document.getElementById('device-model').textContent = navigator.platform || "Noma'lum";
+            document.getElementById('os').textContent = navigator.userAgent.split('(')[1].split(')')[0] || "Noma'lum";
+            
+            // Ekran o'lchami
+            const screenWidth = window.screen.width;
+            const screenHeight = window.screen.height;
+            const screenDpi = window.devicePixelRatio * 96;
+            const screenSizeInInches = Math.sqrt(Math.pow(screenWidth / screenDpi, 2) + Math.pow(screenHeight / screenDpi, 2));
+            document.getElementById('screen-size').textContent = screenSizeInInches.toFixed(1) + " dyuym";
+            
+            // Batareya ma'lumotlari
+            if (navigator.getBattery) {
+                navigator.getBattery().then(function(battery) {
+                    const batteryLevel = battery.level * 100;
+                    document.getElementById('battery-level').style.width = batteryLevel + '%';
+                    document.getElementById('battery-percent').textContent = batteryLevel.toFixed(0) + '%';
+                    
+                    battery.addEventListener('levelchange', function() {
+                        const newLevel = battery.level * 100;
+                        document.getElementById('battery-level').style.width = newLevel + '%';
+                        document.getElementById('battery-percent').textContent = newLevel.toFixed(0) + '%';
+                    });
+                    
+                    battery.addEventListener('chargingchange', function() {
+                        // Quvvatlanayotganligini ko'rsatish
+                    });
+                });
+            } else {
+                document.getElementById('battery-percent').textContent = "Ma'lumot mavjud emas";
+            }
+            
+            // Sensorlarni tekshirish
+            if ('DeviceOrientationEvent' in window) {
+                document.getElementById('accelerometer').textContent = "Mavjud";
+                document.getElementById('gyroscope').textContent = "Mavjud";
+            } else {
+                document.getElementById('accelerometer').textContent = "Mavjud emas";
+                document.getElementById('gyroscope').textContent = "Mavjud emas";
+            }
+            
+            if ('AmbientLightSensor' in window) {
+                document.getElementById('light').textContent = "Mavjud";
+            } else {
+                document.getElementById('light').textContent = "Mavjud emas";
+            }
+            
+            if ('DeviceOrientationEvent' in window) {
+                document.getElementById('magnetometer').textContent = "Mavjud";
+            } else {
+                document.getElementById('magnetometer').textContent = "Mavjud emas";
+            }
+        }
+        
+        // Dasturni ishga tushirish
+        document.addEventListener('DOMContentLoaded', function() {
+            initCompass();
+            initLevel();
+            initRuler();
+            initDeviceInfo();
+        });
     </script>
 </body>
-
 </html>
